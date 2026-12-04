@@ -1602,7 +1602,7 @@
       ],
       "scope": "cpp"
    },
-   "EXC-03 podziel": {
+   "EXC-01 podziel": {
       "body": [
          "/********************************************************",
          " * nazwa funkcji: podziel",
@@ -1629,14 +1629,14 @@
          "//             cout << \"Blad: \" << e.what() << endl;     // what() gives the message",
          "//         }"
       ],
-      "description": "[EXC-03] function that THROWS runtime_error on bad input (division by zero) + try/catch",
+      "description": "[EXC-01] function that THROWS runtime_error on bad input (division by zero) + try/catch",
       "prefix": [
-         "exc03",
+         "exc01",
          "podziel"
       ],
       "scope": "cpp"
    },
-   "EXC-05 sprawdzWiek": {
+   "EXC-02 sprawdzWiek": {
       "body": [
          "/********************************************************",
          " * nazwa funkcji: sprawdzWiek",
@@ -1676,9 +1676,9 @@
          "//             cout << \"Nieznany blad\" << endl;",
          "//         }"
       ],
-      "description": "[EXC-05] throw an int or a string, catch each type in its own catch, catch (...) last",
+      "description": "[EXC-02] throw an int or a string, catch each type in its own catch, catch (...) last",
       "prefix": [
-         "exc05",
+         "exc02",
          "sprawdzWiek"
       ],
       "scope": "cpp"
@@ -2054,7 +2054,7 @@
       ],
       "scope": "cpp"
    },
-   "IO-07 wypiszLinie": {
+   "IO-06 wypiszLinie": {
       "body": [
          "/********************************************************",
          " * nazwa funkcji: wypiszLinie",
@@ -2073,9 +2073,9 @@
          "    cout << endl;",
          "}"
       ],
-      "description": "[IO-07] print a separator line, e.g. ----------",
+      "description": "[IO-06] print a separator line, e.g. ----------",
       "prefix": [
-         "io07",
+         "io06",
          "wypiszLinie"
       ],
       "scope": "cpp"

@@ -1,7 +1,7 @@
 // ======================================================================
 // BUILDING BLOCKS: exceptions (wyjątki) - throw / try / catch
-//   EXC-03 a function that throws runtime_error (division by zero) + try/catch with e.what()
-//   EXC-05 throw an int or a string, catch them by type, catch (...) for anything else
+//   EXC-01 a function that throws runtime_error (division by zero) + try/catch with e.what()
+//   EXC-02 throw an int or a string, catch them by type, catch (...) for anything else
 // HOW TO USE: copy the comment box + code under a //@ line, up to the next //@ line.
 // ======================================================================
 
@@ -10,7 +10,7 @@
 #include <stdexcept>
 using namespace std;
 
-//@ EXC-03 | function that THROWS runtime_error on bad input (division by zero) + try/catch | <iostream> <stdexcept>
+//@ EXC-01 | function that THROWS runtime_error on bad input (division by zero) + try/catch | <iostream> <stdexcept>
 /********************************************************
  * nazwa funkcji: podziel
  * opis funkcji: dzieli dwie liczby; przy dzieleniu przez zero zgłasza wyjątek runtime_error
@@ -36,7 +36,7 @@ double podziel(double a, double b)
 //             cout << "Blad: " << e.what() << endl;     // what() gives the message
 //         }
 
-//@ EXC-05 | throw an int or a string, catch each type in its own catch, catch (...) last | <iostream> <string>
+//@ EXC-02 | throw an int or a string, catch each type in its own catch, catch (...) last | <iostream> <string>
 /********************************************************
  * nazwa funkcji: sprawdzWiek
  * opis funkcji: sprawdza wiek i zgłasza wyjątek: int - gdy wiek jest ujemny,

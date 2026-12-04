@@ -28,7 +28,7 @@ Every file ends with a `DEMO main()` that runs all its blocks - it's only a test
 | [IO-03](01_input_output.cpp#L56) | `wczytajTekst` | read a whole line of text (with spaces) - after an earlier cin &gt;&gt; call cin.ignore(); first | &lt;iostream&gt; &lt;string&gt; |
 | [IO-04](01_input_output.cpp#L72) | `zapytajTakNie` | yes/no question (t/n) -&gt; bool; use as: do { ... } while (zapytajTakNie("Jeszcze raz? (t/n): ")); | &lt;iostream&gt; &lt;string&gt; |
 | [IO-05](01_input_output.cpp#L96) | `menu` | menu loop: do-while + switch, ends on 0 (put your function calls in the cases) | &lt;iostream&gt; |
-| [IO-07](01_input_output.cpp#L133) | `wypiszLinie` | print a separator line, e.g. ---------- | &lt;iostream&gt; |
+| [IO-06](01_input_output.cpp#L133) | `wypiszLinie` | print a separator line, e.g. ---------- | &lt;iostream&gt; |
 
 ### Random numbers - [02_random.cpp](02_random.cpp)
 
@@ -182,8 +182,8 @@ Every file ends with a `DEMO main()` that runs all its blocks - it's only a test
 
 | ID | Name | What it does | Needs |
 |---|---|---|---|
-| [EXC-03](10_exceptions.cpp#L13) | `podziel` | function that THROWS runtime_error on bad input (division by zero) + try/catch | &lt;iostream&gt; &lt;stdexcept&gt; |
-| [EXC-05](10_exceptions.cpp#L39) | `sprawdzWiek` | throw an int or a string, catch each type in its own catch, catch (...) last | &lt;iostream&gt; &lt;string&gt; |
+| [EXC-01](10_exceptions.cpp#L13) | `podziel` | function that THROWS runtime_error on bad input (division by zero) + try/catch | &lt;iostream&gt; &lt;stdexcept&gt; |
+| [EXC-02](10_exceptions.cpp#L39) | `sprawdzWiek` | throw an int or a string, catch each type in its own catch, catch (...) last | &lt;iostream&gt; &lt;string&gt; |
 
 ### vector - [11_vector.cpp](11_vector.cpp)
 

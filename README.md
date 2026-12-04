@@ -144,7 +144,7 @@ What the sheet says (Polish) → the block to paste.
 | "dziedziczenie", "polimorfizm", "klasa abstrakcyjna" | [CLS-05](3_BUILDING_BLOCKS/08_classes.cpp#L288) [CLS-06](3_BUILDING_BLOCKS/08_classes.cpp#L341) [CLS-11](3_BUILDING_BLOCKS/08_classes.cpp#L656) |
 | "metoda wirtualna", "wywołanie metody klasy bazowej", "dziedziczenie wielopoziomowe" | [CLS-09](3_BUILDING_BLOCKS/08_classes.cpp#L519) [CLS-10](3_BUILDING_BLOCKS/08_classes.cpp#L583) [CLS-12](3_BUILDING_BLOCKS/08_classes.cpp#L761) |
 | "zapisz do pliku", "odczytaj z pliku" | [FILE-01](3_BUILDING_BLOCKS/09_files.cpp#L14) [FILE-03](3_BUILDING_BLOCKS/09_files.cpp#L61) [FILE-04](3_BUILDING_BLOCKS/09_files.cpp#L89) [FILE-05](3_BUILDING_BLOCKS/09_files.cpp#L112) |
-| "wyjątek", "obsłuż błąd" | [EXC-03](3_BUILDING_BLOCKS/10_exceptions.cpp#L13) [EXC-05](3_BUILDING_BLOCKS/10_exceptions.cpp#L39) |
+| "wyjątek", "obsłuż błąd" | [EXC-01](3_BUILDING_BLOCKS/10_exceptions.cpp#L13) [EXC-02](3_BUILDING_BLOCKS/10_exceptions.cpp#L39) |
 | "szablon funkcji / klasy" | [TPL-01](3_BUILDING_BLOCKS/12_templates.cpp#L14) [TPL-03](3_BUILDING_BLOCKS/12_templates.cpp#L52) |
 
 ## Building blocks - full catalog
@@ -160,7 +160,7 @@ How to paste: copy from the comment box to the end of the code under a `//@` lin
 | [IO-03](3_BUILDING_BLOCKS/01_input_output.cpp#L56) | `wczytajTekst` | read a whole line of text (with spaces) - after an earlier cin &gt;&gt; call cin.ignore(); first | &lt;iostream&gt; &lt;string&gt; |
 | [IO-04](3_BUILDING_BLOCKS/01_input_output.cpp#L72) | `zapytajTakNie` | yes/no question (t/n) -&gt; bool; use as: do { ... } while (zapytajTakNie("Jeszcze raz? (t/n): ")); | &lt;iostream&gt; &lt;string&gt; |
 | [IO-05](3_BUILDING_BLOCKS/01_input_output.cpp#L96) | `menu` | menu loop: do-while + switch, ends on 0 (put your function calls in the cases) | &lt;iostream&gt; |
-| [IO-07](3_BUILDING_BLOCKS/01_input_output.cpp#L133) | `wypiszLinie` | print a separator line, e.g. ---------- | &lt;iostream&gt; |
+| [IO-06](3_BUILDING_BLOCKS/01_input_output.cpp#L133) | `wypiszLinie` | print a separator line, e.g. ---------- | &lt;iostream&gt; |
 
 ### Random numbers - [02_random.cpp](3_BUILDING_BLOCKS/02_random.cpp)
 
@@ -314,8 +314,8 @@ How to paste: copy from the comment box to the end of the code under a `//@` lin
 
 | ID | Name | What it does | Needs |
 |---|---|---|---|
-| [EXC-03](3_BUILDING_BLOCKS/10_exceptions.cpp#L13) | `podziel` | function that THROWS runtime_error on bad input (division by zero) + try/catch | &lt;iostream&gt; &lt;stdexcept&gt; |
-| [EXC-05](3_BUILDING_BLOCKS/10_exceptions.cpp#L39) | `sprawdzWiek` | throw an int or a string, catch each type in its own catch, catch (...) last | &lt;iostream&gt; &lt;string&gt; |
+| [EXC-01](3_BUILDING_BLOCKS/10_exceptions.cpp#L13) | `podziel` | function that THROWS runtime_error on bad input (division by zero) + try/catch | &lt;iostream&gt; &lt;stdexcept&gt; |
+| [EXC-02](3_BUILDING_BLOCKS/10_exceptions.cpp#L39) | `sprawdzWiek` | throw an int or a string, catch each type in its own catch, catch (...) last | &lt;iostream&gt; &lt;string&gt; |
 
 ### vector - [11_vector.cpp](3_BUILDING_BLOCKS/11_vector.cpp)
 

@@ -130,7 +130,7 @@ void menu()
     } while (wybor != 0);
 }
 
-//@ IO-07 | print a separator line, e.g. ---------- | <iostream>
+//@ IO-06 | print a separator line, e.g. ---------- | <iostream>
 /********************************************************
  * nazwa funkcji: wypiszLinie
  * opis funkcji: wypisuje linię złożoną z podanego znaku
