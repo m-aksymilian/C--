@@ -17,7 +17,7 @@ Small, self-contained pieces of code to paste into your program - every function
 
 Every file ends with a `DEMO main()` that runs all its blocks - it's only a test, don't copy it.
 
-## Catalog (119 blocks)
+## Catalog (123 blocks)
 
 ### Input / output - [01_input_output.cpp](01_input_output.cpp)
 
@@ -154,14 +154,18 @@ Every file ends with a `DEMO main()` that runs all its blocks - it's only a test
 
 | ID | Name | What it does | Needs |
 |---|---|---|---|
-| [CLS-01](08_classes.cpp#L21) | `Osoba` | basic class: private fields, default + parameter constructor, getters, setters with validation, display | &lt;iostream&gt; &lt;string&gt; |
-| [CLS-02](08_classes.cpp#L94) | `Notatka` | static counter of created objects + automatic id (id = 1, 2, 3 ...) | &lt;iostream&gt; &lt;string&gt; |
-| [CLS-03](08_classes.cpp#L146) | `Tablica` | class with a DYNAMIC array: size in constructor, random fill 1..6, destructor; add methods from 03_arrays.cpp | &lt;iostream&gt; &lt;cstdlib&gt; &lt;ctime&gt; |
-| [CLS-04](08_classes.cpp#L223) | `TablicaStala` | class with a STATIC array of fixed size (const ROZMIAR) - fill, display, find max | &lt;iostream&gt; &lt;cstdlib&gt; &lt;ctime&gt; |
-| [CLS-05](08_classes.cpp#L284) | `Pojazd`, `Samochod` | inheritance: base class with protected fields, derived class calls the BASE constructor, virtual method | &lt;iostream&gt; &lt;string&gt; |
-| [CLS-06](08_classes.cpp#L337) | `Figura`, `Kolo`, `Prostokat` | abstract base class (pure virtual = 0) + 2 derived classes + polymorphism through an array of Figura* | &lt;iostream&gt; &lt;string&gt; |
-| [CLS-07](08_classes.cpp#L416) | `Punkt` | operators for your class: + (member), == (member), &lt;&lt; (friend, for cout) | &lt;iostream&gt; |
-| [CLS-08](08_classes.cpp#L464) | `Uczen`, `wyswietlUczniow`, `najlepszyUczen` | struct + array of structs: display all, find the best by a field | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-01](08_classes.cpp#L25) | `Osoba` | basic class: private fields, default + parameter constructor, getters, setters with validation, display | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-02](08_classes.cpp#L98) | `Notatka` | static counter of created objects + automatic id (id = 1, 2, 3 ...) | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-03](08_classes.cpp#L150) | `Tablica` | class with a DYNAMIC array: size in constructor, random fill 1..6, destructor; add methods from 03_arrays.cpp | &lt;iostream&gt; &lt;cstdlib&gt; &lt;ctime&gt; |
+| [CLS-04](08_classes.cpp#L227) | `TablicaStala` | class with a STATIC array of fixed size (const ROZMIAR) - fill, display, find max | &lt;iostream&gt; &lt;cstdlib&gt; &lt;ctime&gt; |
+| [CLS-05](08_classes.cpp#L288) | `Pojazd`, `Samochod` | inheritance: base class with protected fields, derived class calls the BASE constructor, virtual method | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-06](08_classes.cpp#L341) | `Figura`, `Kolo`, `Prostokat` | abstract base class (pure virtual = 0) + 2 derived classes + polymorphism through an array of Figura* | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-07](08_classes.cpp#L420) | `Punkt` | operators for your class: + (member), == (member), &lt;&lt; (friend, for cout) | &lt;iostream&gt; |
+| [CLS-08](08_classes.cpp#L468) | `Uczen`, `wyswietlUczniow`, `najlepszyUczen` | struct + array of structs: display all, find the best by a field | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-09](08_classes.cpp#L519) | `Pracownik`, `Kierownik` | derived class EXTENDS a virtual method: calls the base version (Pracownik::wyswietl) + adds its own | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-10](08_classes.cpp#L583) | `Zwierze`, `Ssak`, `Pies` | multilevel inheritance A -&gt; B -&gt; C: each constructor calls its parent, each level adds a field | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-11](08_classes.cpp#L656) | `Konto`, `KontoZwykle`, `KontoOszczednosciowe`, `podsumujKonto` | abstract class that USES its pure virtual method in a normal method + function taking Konto* | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-12](08_classes.cpp#L761) | `Baza`, `Pochodna` | WITH vs WITHOUT virtual: what a base-class pointer calls (the difference in one example) | &lt;iostream&gt; |
 
 ### Files - [09_files.cpp](09_files.cpp)
 

@@ -8,6 +8,10 @@
 //   CLS-06 abstract base class + polymorphism (array of base-class pointers)
 //   CLS-07 operators: + == << for your own class
 //   CLS-08 struct + array of structs + search by field
+//   CLS-09 derived class extends a virtual method (calls Pracownik::wyswietl first)
+//   CLS-10 multilevel inheritance A -> B -> C
+//   CLS-11 abstract class using its pure virtual method + function taking a base pointer
+//   CLS-12 with vs without virtual: what a base-class pointer calls
 // HOW TO USE: copy everything under a //@ line, up to the next //@ line, then rename.
 // Constructors assign the fields in their body; parameter names differ from field names.
 // ======================================================================
@@ -512,6 +516,293 @@ int najlepszyUczen(Uczen uczniowie[], int n)
     return najlepszy;
 }
 
+//@ CLS-09 | derived class EXTENDS a virtual method: calls the base version (Pracownik::wyswietl) + adds its own | <iostream> <string>
+/********************************************************
+ * nazwa klasy: Pracownik
+ * opis klasy: klasa bazowa pracownika z imieniem i pensją
+ * pola: imie - imię pracownika
+ *       pensja - pensja miesięczna w zł
+ * autor: <numer zdającego>
+ ********************************************************/
+class Pracownik
+{
+protected:
+    string imie;
+    double pensja;
+
+public:
+    Pracownik(string noweImie, double nowaPensja)
+    {
+        imie = noweImie;
+        pensja = nowaPensja;
+    }
+
+    virtual double premia()          // base version: no bonus
+    {
+        return 0;
+    }
+
+    virtual void wyswietl()
+    {
+        cout << imie << ", pensja: " << pensja << " zl, premia: " << premia() << " zl" << endl;
+    }
+};
+
+/********************************************************
+ * nazwa klasy: Kierownik
+ * opis klasy: kierownik - pracownik z premią i liczbą podwładnych
+ * pola: podwladni - liczba podwładnych
+ * autor: <numer zdającego>
+ ********************************************************/
+class Kierownik : public Pracownik
+{
+private:
+    int podwladni;
+
+public:
+    Kierownik(string noweImie, double nowaPensja, int liczbaPodwladnych) : Pracownik(noweImie, nowaPensja)
+    {
+        podwladni = liczbaPodwladnych;
+    }
+
+    double premia()                  // replaces the base version
+    {
+        return 100 * podwladni;
+    }
+
+    void wyswietl()
+    {
+        Pracownik::wyswietl();       // first everything the base class prints...
+        cout << "  kierownik, podwladnych: " << podwladni << endl;   // ...then the extra line
+    }
+};
+// usage:  Kierownik k("Anna", 6000, 4);
+//         Pracownik *p = &k;
+//         p->wyswietl();        // Kierownik::wyswietl -> calls Pracownik::wyswietl, premia() = 400
+
+//@ CLS-10 | multilevel inheritance A -> B -> C: each constructor calls its parent, each level adds a field | <iostream> <string>
+/********************************************************
+ * nazwa klasy: Zwierze
+ * opis klasy: klasa bazowa - dowolne zwierzę
+ * pola: nazwa - nazwa (imię) zwierzęcia
+ * autor: <numer zdającego>
+ ********************************************************/
+class Zwierze
+{
+protected:
+    string nazwa;
+
+public:
+    Zwierze(string nowaNazwa)
+    {
+        nazwa = nowaNazwa;
+    }
+
+    virtual string glos()
+    {
+        return "...";
+    }
+
+    void przedstawSie()              // NOT virtual, but it calls the virtual glos()
+    {
+        cout << nazwa << " mowi: " << glos() << endl;
+    }
+};
+
+/********************************************************
+ * nazwa klasy: Ssak
+ * opis klasy: ssak - zwierzę z liczbą nóg
+ * pola: nogi - liczba nóg
+ * autor: <numer zdającego>
+ ********************************************************/
+class Ssak : public Zwierze
+{
+protected:
+    int nogi;
+
+public:
+    Ssak(string nowaNazwa, int liczbaNog) : Zwierze(nowaNazwa)
+    {
+        nogi = liczbaNog;
+    }
+};
+
+/********************************************************
+ * nazwa klasy: Pies
+ * opis klasy: pies - ssak z rasą, szczeka
+ * pola: rasa - rasa psa
+ * autor: <numer zdającego>
+ ********************************************************/
+class Pies : public Ssak
+{
+private:
+    string rasa;
+
+public:
+    Pies(string nowaNazwa, string nowaRasa) : Ssak(nowaNazwa, 4)
+    {
+        rasa = nowaRasa;
+    }
+
+    string glos()
+    {
+        return "Hau! (" + rasa + ", nogi: " + to_string(nogi) + ")";   // fields of BOTH parents are visible
+    }
+};
+// usage:  Pies burek("Burek", "owczarek");
+//         burek.przedstawSie();   // Burek mowi: Hau! (owczarek, nogi: 4)
+// constructors run top-down: Zwierze -> Ssak -> Pies
+
+//@ CLS-11 | abstract class that USES its pure virtual method in a normal method + function taking Konto* | <iostream> <string>
+/********************************************************
+ * nazwa klasy: Konto
+ * opis klasy: abstrakcyjne konto bankowe - oprocentowanie ustala klasa pochodna
+ * pola: wlasciciel - właściciel konta
+ *       saldo - stan konta w zł
+ * autor: <numer zdającego>
+ ********************************************************/
+class Konto
+{
+protected:
+    string wlasciciel;
+    double saldo;
+
+public:
+    Konto(string nowyWlasciciel, double noweSaldo)
+    {
+        wlasciciel = nowyWlasciciel;
+        saldo = noweSaldo;
+    }
+
+    virtual double oprocentowanie() = 0;     // pure virtual -> Konto is abstract (no "Konto k;")
+    virtual string rodzaj() = 0;
+
+    void dodajOdsetki()                      // normal method using the virtual one
+    {
+        saldo = saldo + saldo * oprocentowanie();
+    }
+
+    double getSaldo()
+    {
+        return saldo;
+    }
+
+    string getWlasciciel()
+    {
+        return wlasciciel;
+    }
+};
+
+/********************************************************
+ * nazwa klasy: KontoZwykle
+ * opis klasy: konto zwykłe - oprocentowanie 1%
+ * pola: brak (dziedziczy wlasciciel i saldo)
+ * autor: <numer zdającego>
+ ********************************************************/
+class KontoZwykle : public Konto
+{
+public:
+    KontoZwykle(string nowyWlasciciel, double noweSaldo) : Konto(nowyWlasciciel, noweSaldo)
+    {
+    }
+
+    double oprocentowanie()
+    {
+        return 0.01;
+    }
+
+    string rodzaj()
+    {
+        return "zwykle";
+    }
+};
+
+/********************************************************
+ * nazwa klasy: KontoOszczednosciowe
+ * opis klasy: konto oszczędnościowe - oprocentowanie 5%
+ * pola: brak (dziedziczy wlasciciel i saldo)
+ * autor: <numer zdającego>
+ ********************************************************/
+class KontoOszczednosciowe : public Konto
+{
+public:
+    KontoOszczednosciowe(string nowyWlasciciel, double noweSaldo) : Konto(nowyWlasciciel, noweSaldo)
+    {
+    }
+
+    double oprocentowanie()
+    {
+        return 0.05;
+    }
+
+    string rodzaj()
+    {
+        return "oszczednosciowe";
+    }
+};
+
+/********************************************************
+ * nazwa funkcji: podsumujKonto
+ * opis funkcji: dolicza odsetki i wyświetla dane dowolnego konta
+ * parametry: konto - wskaźnik na obiekt dowolnej klasy pochodnej Konto
+ * zwracany typ i opis: brak
+ * autor: <numer zdającego>
+ ********************************************************/
+void podsumujKonto(Konto *konto)
+{
+    konto->dodajOdsetki();
+    cout << konto->getWlasciciel() << " (" << konto->rodzaj() << "): " << konto->getSaldo() << " zl" << endl;
+}
+// usage:  KontoZwykle a("Jan", 1000);
+//         KontoOszczednosciowe b("Ewa", 1000);
+//         podsumujKonto(&a);    // 1010
+//         podsumujKonto(&b);    // 1050
+
+//@ CLS-12 | WITH vs WITHOUT virtual: what a base-class pointer calls (the difference in one example) | <iostream>
+/********************************************************
+ * nazwa klasy: Baza
+ * opis klasy: klasa bazowa z jedną metodą wirtualną i jedną zwykłą
+ * pola: brak
+ * autor: <numer zdającego>
+ ********************************************************/
+class Baza
+{
+public:
+    void zwykla()
+    {
+        cout << "Baza::zwykla" << endl;
+    }
+
+    virtual void wirtualna()
+    {
+        cout << "Baza::wirtualna" << endl;
+    }
+};
+
+/********************************************************
+ * nazwa klasy: Pochodna
+ * opis klasy: klasa pochodna - redefiniuje obie metody
+ * pola: brak
+ * autor: <numer zdającego>
+ ********************************************************/
+class Pochodna : public Baza
+{
+public:
+    void zwykla()
+    {
+        cout << "Pochodna::zwykla" << endl;
+    }
+
+    void wirtualna()
+    {
+        cout << "Pochodna::wirtualna" << endl;
+    }
+};
+// usage:  Pochodna obiekt;
+//         Baza *wskaznik = &obiekt;
+//         wskaznik->zwykla();      // Baza::zwykla       - no virtual: the POINTER type decides
+//         wskaznik->wirtualna();   // Pochodna::wirtualna - virtual: the OBJECT type decides
+
 // ====================== DEMO (don't copy) ======================
 int main()
 {
@@ -560,5 +851,22 @@ int main()
     klasa[2].srednia = 3.9;
     wyswietlUczniow(klasa, 3);
     cout << "najlepszy: " << klasa[najlepszyUczen(klasa, 3)].imie << endl;
+
+    Kierownik kierownik("Anna", 6000, 4);
+    Pracownik *pracownik = &kierownik;
+    pracownik->wyswietl();
+
+    Pies burek("Burek", "owczarek");
+    burek.przedstawSie();
+
+    KontoZwykle kontoA("Jan", 1000);
+    KontoOszczednosciowe kontoB("Ewa", 1000);
+    podsumujKonto(&kontoA);
+    podsumujKonto(&kontoB);
+
+    Pochodna obiekt;
+    Baza *wskaznik = &obiekt;
+    wskaznik->zwykla();
+    wskaznik->wirtualna();
     return 0;
 }

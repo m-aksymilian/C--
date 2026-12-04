@@ -9,10 +9,10 @@ All code is written in one **plain exam style** (arrays + loops, no fancy librar
 | I need… | Open |
 |---|---|
 | **the exact task from a past exam** (all 20 console tasks 2021–2026, SG + SD/AG) | [1_EXAM_TASKS](1_EXAM_TASKS/README.md): one folder per task with the **sheet**, the **grading key**, `main.cpp` and a README (task, key checklist, comment pattern); see the [table below](#official-exam-tasks-20212026) |
-| **a program similar to my task** (topic mix) | [2_PRACTICE](2_PRACTICE/README.md): 16 programs in learning order |
+| **a program similar to my task** (topic mix) | [2_PRACTICE](2_PRACTICE/README.md): 18 programs in learning order |
 | **unit tests in C++** (Visual Studio Native Unit Test, offline) | [string_caesar_cipher_unit_tests__2025-06_task2](1_EXAM_TASKS/string_caesar_cipher_unit_tests__2025-06_task2/README.md), [class_dice_unit_tests__2026-01_task1](1_EXAM_TASKS/class_dice_unit_tests__2026-01_task1/README.md) |
 | the **official sheet / grading key** of a task | inside the task's folder (`exam_sheet_….pdf`, `grading_key_….pdf/.xlsx`); index of all 31 sheets: [1_EXAM_TASKS](1_EXAM_TASKS/README.md#all-sheets-and-grading-keys) |
-| **one function / pattern** (search, sort, input check, class, file…) | [3_BUILDING_BLOCKS](3_BUILDING_BLOCKS/README.md): 119 blocks; the [task phrase → block](#task-phrase--block) table, or Ctrl+F in the [catalog](#building-blocks---full-catalog) |
+| **one function / pattern** (search, sort, input check, class, file…) | [3_BUILDING_BLOCKS](3_BUILDING_BLOCKS/README.md): 123 blocks; the [task phrase → block](#task-phrase--block) table, or Ctrl+F in the [catalog](#building-blocks---full-catalog) |
 | an **empty program to start from** (includes, `srand`, comment boxes, hand-in checklist) | [3_BUILDING_BLOCKS/00_start_template.cpp](3_BUILDING_BLOCKS/00_start_template.cpp) |
 | the **documentation comment** (nazwa funkcji / opis / parametry / zwracany typ / autor) | every block already has one; empty boxes are in the start template |
 | to **understand** how something works | [4_NOTES](4_NOTES/README.md): topic chapters |
@@ -22,8 +22,8 @@ All code is written in one **plain exam style** (arrays + loops, no fancy librar
 | Folder | What's inside | Use it when |
 |---|---|---|
 | **[1_EXAM_TASKS](1_EXAM_TASKS/README.md)** | the 20 official console tasks, one folder each: sheet(s) + key(s) + solution | the task is (or looks like) one you've seen - copy it and adapt |
-| **[2_PRACTICE](2_PRACTICE/README.md)** | 16 exam-style programs, numbered from easiest to hardest | a new task mixes topics - start from the closest one |
-| **[3_BUILDING_BLOCKS](3_BUILDING_BLOCKS/README.md)** | 119 paste-ready functions, class skeletons and patterns, each with the INF.04 comment box | you need one piece: a search, a sort, input validation, a class … |
+| **[2_PRACTICE](2_PRACTICE/README.md)** | 18 exam-style programs, numbered from easiest to hardest | a new task mixes topics - start from the closest one |
+| **[3_BUILDING_BLOCKS](3_BUILDING_BLOCKS/README.md)** | 123 paste-ready functions, class skeletons and patterns, each with the INF.04 comment box | you need one piece: a search, a sort, input validation, a class … |
 | [4_NOTES](4_NOTES/README.md) | topic chapters (basics → templates): cheat sheets, explanations, your old files and tests | you need to understand *how* something works |
 | [9_SELF_TESTS](9_SELF_TESTS/README.md) | scripts that compile and run everything | after changing the toolbox (not needed at the exam) |
 
@@ -99,10 +99,12 @@ In learning order: basics → algorithms → text → files → classes.
 | 10 | [**10_password_generator.cpp**](2_PRACTICE/10_password_generator.cpp)<br>password generator - length + options (uppercase, digits, special characters), generates several passwords | [RND-07](3_BUILDING_BLOCKS/02_random.cpp#L126) [IO-01](3_BUILDING_BLOCKS/01_input_output.cpp#L12) [IO-04](3_BUILDING_BLOCKS/01_input_output.cpp#L72) |
 | 11 | [**11_pesel_checker.cpp**](2_PRACTICE/11_pesel_checker.cpp)<br>PESEL checker - format, control digit, sex, birth date | [PESEL-01](3_BUILDING_BLOCKS/07_pesel.cpp#L16) [PESEL-03](3_BUILDING_BLOCKS/07_pesel.cpp#L59) [PESEL-04](3_BUILDING_BLOCKS/07_pesel.cpp#L95) [PESEL-05](3_BUILDING_BLOCKS/07_pesel.cpp#L113) |
 | 12 | [**12_file_numbers_statistics.cpp**](2_PRACTICE/12_file_numbers_statistics.cpp)<br>files - write n random numbers to a file, read them back, display, min / max / sum / average, append the result to the file | [FILE-01](3_BUILDING_BLOCKS/09_files.cpp#L14) [FILE-03](3_BUILDING_BLOCKS/09_files.cpp#L61) [FILE-02](3_BUILDING_BLOCKS/09_files.cpp#L40) [ARR-05](3_BUILDING_BLOCKS/03_arrays.cpp#L92) [ARR-06](3_BUILDING_BLOCKS/03_arrays.cpp#L114) [ARR-03](3_BUILDING_BLOCKS/03_arrays.cpp#L50) [ARR-04](3_BUILDING_BLOCKS/03_arrays.cpp#L69) [IO-01](3_BUILDING_BLOCKS/01_input_output.cpp#L12) |
-| 13 | [**13_class_array_search_min_max.cpp**](2_PRACTICE/13_class_array_search_min_max.cpp)<br>class holding an array - display "i: value", search returning the indexes or -1, values divisible by k (display + count), product, min/max, average. THE most common INF.04 C++ task (your groups A and B). | [CLS-03](3_BUILDING_BLOCKS/08_classes.cpp#L146) [ARR-01](3_BUILDING_BLOCKS/03_arrays.cpp#L15) [ARR-14](3_BUILDING_BLOCKS/03_arrays.cpp#L296) [ARR-11](3_BUILDING_BLOCKS/03_arrays.cpp#L227) [ARR-10](3_BUILDING_BLOCKS/03_arrays.cpp#L208) [ARR-07](3_BUILDING_BLOCKS/03_arrays.cpp#L136) [ARR-04](3_BUILDING_BLOCKS/03_arrays.cpp#L69) [IO-01](3_BUILDING_BLOCKS/01_input_output.cpp#L12) |
-| 14 | [**14_class_array_selection_sort.cpp**](2_PRACTICE/14_class_array_selection_sort.cpp)<br>class with a STATIC array of 10 numbers - random fill, display, selection sort ascending AND descending, smallest / largest value (your INF.04 group A: "sortowanie przez wybieranie malejąco + wartość najmniejsza") | [CLS-04](3_BUILDING_BLOCKS/08_classes.cpp#L223) [SORT-03](3_BUILDING_BLOCKS/04_sorting.cpp#L77) [SORT-04](3_BUILDING_BLOCKS/04_sorting.cpp#L105) [ARR-05](3_BUILDING_BLOCKS/03_arrays.cpp#L92) [ARR-06](3_BUILDING_BLOCKS/03_arrays.cpp#L114) [ARR-02](3_BUILDING_BLOCKS/03_arrays.cpp#L32) |
-| 15 | [**15_class_object_counter_copy_constructor.cpp**](2_PRACTICE/15_class_object_counter_copy_constructor.cpp)<br>class with a STATIC object counter and automatic id, private fields, getters/setters with validation, copy constructor, array of objects | [CLS-01](3_BUILDING_BLOCKS/08_classes.cpp#L21) [CLS-02](3_BUILDING_BLOCKS/08_classes.cpp#L94) |
-| 16 | [**16_inheritance_polymorphism_shapes.cpp**](2_PRACTICE/16_inheritance_polymorphism_shapes.cpp)<br>inheritance + polymorphism - abstract base class Figura, derived Kolo / Prostokat / Trojkat, array of base-class pointers, virtual methods, largest area | [CLS-06](3_BUILDING_BLOCKS/08_classes.cpp#L337) [CLS-05](3_BUILDING_BLOCKS/08_classes.cpp#L284) |
+| 13 | [**13_class_array_search_min_max.cpp**](2_PRACTICE/13_class_array_search_min_max.cpp)<br>class holding an array - display "i: value", search returning the indexes or -1, values divisible by k (display + count), product, min/max, average. THE most common INF.04 C++ task (your groups A and B). | [CLS-03](3_BUILDING_BLOCKS/08_classes.cpp#L150) [ARR-01](3_BUILDING_BLOCKS/03_arrays.cpp#L15) [ARR-14](3_BUILDING_BLOCKS/03_arrays.cpp#L296) [ARR-11](3_BUILDING_BLOCKS/03_arrays.cpp#L227) [ARR-10](3_BUILDING_BLOCKS/03_arrays.cpp#L208) [ARR-07](3_BUILDING_BLOCKS/03_arrays.cpp#L136) [ARR-04](3_BUILDING_BLOCKS/03_arrays.cpp#L69) [IO-01](3_BUILDING_BLOCKS/01_input_output.cpp#L12) |
+| 14 | [**14_class_array_selection_sort.cpp**](2_PRACTICE/14_class_array_selection_sort.cpp)<br>class with a STATIC array of 10 numbers - random fill, display, selection sort ascending AND descending, smallest / largest value (your INF.04 group A: "sortowanie przez wybieranie malejąco + wartość najmniejsza") | [CLS-04](3_BUILDING_BLOCKS/08_classes.cpp#L227) [SORT-03](3_BUILDING_BLOCKS/04_sorting.cpp#L77) [SORT-04](3_BUILDING_BLOCKS/04_sorting.cpp#L105) [ARR-05](3_BUILDING_BLOCKS/03_arrays.cpp#L92) [ARR-06](3_BUILDING_BLOCKS/03_arrays.cpp#L114) [ARR-02](3_BUILDING_BLOCKS/03_arrays.cpp#L32) |
+| 15 | [**15_class_object_counter_copy_constructor.cpp**](2_PRACTICE/15_class_object_counter_copy_constructor.cpp)<br>class with a STATIC object counter and automatic id, private fields, getters/setters with validation, copy constructor, array of objects | [CLS-01](3_BUILDING_BLOCKS/08_classes.cpp#L25) [CLS-02](3_BUILDING_BLOCKS/08_classes.cpp#L98) |
+| 16 | [**16_inheritance_polymorphism_shapes.cpp**](2_PRACTICE/16_inheritance_polymorphism_shapes.cpp)<br>inheritance + polymorphism - abstract base class Figura, derived Kolo / Prostokat / Trojkat, array of base-class pointers, virtual methods, largest area | [CLS-06](3_BUILDING_BLOCKS/08_classes.cpp#L341) [CLS-05](3_BUILDING_BLOCKS/08_classes.cpp#L288) |
+| 17 | [**17_abstract_class_payroll.cpp**](2_PRACTICE/17_abstract_class_payroll.cpp)<br>abstract class + 3-level inheritance - payroll: abstract Pracownik (pure virtual wynagrodzenie), Etatowy / Godzinowy, Kierownik extends Etatowy (calls the parent version), array of base-class pointers, sum + highest | [CLS-11](3_BUILDING_BLOCKS/08_classes.cpp#L656) [CLS-09](3_BUILDING_BLOCKS/08_classes.cpp#L519) [CLS-10](3_BUILDING_BLOCKS/08_classes.cpp#L583) |
+| 18 | [**18_virtual_vs_nonvirtual_zoo.cpp**](2_PRACTICE/18_virtual_vs_nonvirtual_zoo.cpp)<br>multilevel inheritance Zwierze -> Ssak -> Pies / Kot, Ptak; virtual glos() vs non-virtual opis() through a base-class pointer; input loop 1..4 | [CLS-10](3_BUILDING_BLOCKS/08_classes.cpp#L583) [CLS-12](3_BUILDING_BLOCKS/08_classes.cpp#L761) [CLS-05](3_BUILDING_BLOCKS/08_classes.cpp#L288) |
 
 ## Task phrase → block
 
@@ -136,10 +138,11 @@ What the sheet says (Polish) → the block to paste.
 | "szyfr Cezara", "klucz" | [STR-14](3_BUILDING_BLOCKS/06_strings.cpp#L327) [STR-15](3_BUILDING_BLOCKS/06_strings.cpp#L358) |
 | "generator haseł" | [RND-07](3_BUILDING_BLOCKS/02_random.cpp#L126) |
 | "PESEL", "cyfra kontrolna", "płeć" | [PESEL-03](3_BUILDING_BLOCKS/07_pesel.cpp#L59) [PESEL-04](3_BUILDING_BLOCKS/07_pesel.cpp#L95) [PESEL-05](3_BUILDING_BLOCKS/07_pesel.cpp#L113) |
-| "klasa z polami prywatnymi, konstruktor, metody" | [CLS-01](3_BUILDING_BLOCKS/08_classes.cpp#L21) |
-| "klasa z tablicą", "tablica dynamiczna" | [CLS-03](3_BUILDING_BLOCKS/08_classes.cpp#L146) [CLS-04](3_BUILDING_BLOCKS/08_classes.cpp#L223) |
-| "licznik obiektów", "pole statyczne" | [CLS-02](3_BUILDING_BLOCKS/08_classes.cpp#L94) |
-| "dziedziczenie", "polimorfizm", "klasa abstrakcyjna" | [CLS-05](3_BUILDING_BLOCKS/08_classes.cpp#L284) [CLS-06](3_BUILDING_BLOCKS/08_classes.cpp#L337) |
+| "klasa z polami prywatnymi, konstruktor, metody" | [CLS-01](3_BUILDING_BLOCKS/08_classes.cpp#L25) |
+| "klasa z tablicą", "tablica dynamiczna" | [CLS-03](3_BUILDING_BLOCKS/08_classes.cpp#L150) [CLS-04](3_BUILDING_BLOCKS/08_classes.cpp#L227) |
+| "licznik obiektów", "pole statyczne" | [CLS-02](3_BUILDING_BLOCKS/08_classes.cpp#L98) |
+| "dziedziczenie", "polimorfizm", "klasa abstrakcyjna" | [CLS-05](3_BUILDING_BLOCKS/08_classes.cpp#L288) [CLS-06](3_BUILDING_BLOCKS/08_classes.cpp#L341) [CLS-11](3_BUILDING_BLOCKS/08_classes.cpp#L656) |
+| "metoda wirtualna", "wywołanie metody klasy bazowej", "dziedziczenie wielopoziomowe" | [CLS-09](3_BUILDING_BLOCKS/08_classes.cpp#L519) [CLS-10](3_BUILDING_BLOCKS/08_classes.cpp#L583) [CLS-12](3_BUILDING_BLOCKS/08_classes.cpp#L761) |
 | "zapisz do pliku", "odczytaj z pliku" | [FILE-01](3_BUILDING_BLOCKS/09_files.cpp#L14) [FILE-03](3_BUILDING_BLOCKS/09_files.cpp#L61) [FILE-04](3_BUILDING_BLOCKS/09_files.cpp#L89) [FILE-05](3_BUILDING_BLOCKS/09_files.cpp#L112) |
 | "wyjątek", "obsłuż błąd" | [EXC-03](3_BUILDING_BLOCKS/10_exceptions.cpp#L13) [EXC-05](3_BUILDING_BLOCKS/10_exceptions.cpp#L39) |
 | "szablon funkcji / klasy" | [TPL-01](3_BUILDING_BLOCKS/12_templates.cpp#L14) [TPL-03](3_BUILDING_BLOCKS/12_templates.cpp#L52) |
@@ -283,14 +286,18 @@ How to paste: copy from the comment box to the end of the code under a `//@` lin
 
 | ID | Name | What it does | Needs |
 |---|---|---|---|
-| [CLS-01](3_BUILDING_BLOCKS/08_classes.cpp#L21) | `Osoba` | basic class: private fields, default + parameter constructor, getters, setters with validation, display | &lt;iostream&gt; &lt;string&gt; |
-| [CLS-02](3_BUILDING_BLOCKS/08_classes.cpp#L94) | `Notatka` | static counter of created objects + automatic id (id = 1, 2, 3 ...) | &lt;iostream&gt; &lt;string&gt; |
-| [CLS-03](3_BUILDING_BLOCKS/08_classes.cpp#L146) | `Tablica` | class with a DYNAMIC array: size in constructor, random fill 1..6, destructor; add methods from 03_arrays.cpp | &lt;iostream&gt; &lt;cstdlib&gt; &lt;ctime&gt; |
-| [CLS-04](3_BUILDING_BLOCKS/08_classes.cpp#L223) | `TablicaStala` | class with a STATIC array of fixed size (const ROZMIAR) - fill, display, find max | &lt;iostream&gt; &lt;cstdlib&gt; &lt;ctime&gt; |
-| [CLS-05](3_BUILDING_BLOCKS/08_classes.cpp#L284) | `Pojazd`, `Samochod` | inheritance: base class with protected fields, derived class calls the BASE constructor, virtual method | &lt;iostream&gt; &lt;string&gt; |
-| [CLS-06](3_BUILDING_BLOCKS/08_classes.cpp#L337) | `Figura`, `Kolo`, `Prostokat` | abstract base class (pure virtual = 0) + 2 derived classes + polymorphism through an array of Figura* | &lt;iostream&gt; &lt;string&gt; |
-| [CLS-07](3_BUILDING_BLOCKS/08_classes.cpp#L416) | `Punkt` | operators for your class: + (member), == (member), &lt;&lt; (friend, for cout) | &lt;iostream&gt; |
-| [CLS-08](3_BUILDING_BLOCKS/08_classes.cpp#L464) | `Uczen`, `wyswietlUczniow`, `najlepszyUczen` | struct + array of structs: display all, find the best by a field | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-01](3_BUILDING_BLOCKS/08_classes.cpp#L25) | `Osoba` | basic class: private fields, default + parameter constructor, getters, setters with validation, display | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-02](3_BUILDING_BLOCKS/08_classes.cpp#L98) | `Notatka` | static counter of created objects + automatic id (id = 1, 2, 3 ...) | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-03](3_BUILDING_BLOCKS/08_classes.cpp#L150) | `Tablica` | class with a DYNAMIC array: size in constructor, random fill 1..6, destructor; add methods from 03_arrays.cpp | &lt;iostream&gt; &lt;cstdlib&gt; &lt;ctime&gt; |
+| [CLS-04](3_BUILDING_BLOCKS/08_classes.cpp#L227) | `TablicaStala` | class with a STATIC array of fixed size (const ROZMIAR) - fill, display, find max | &lt;iostream&gt; &lt;cstdlib&gt; &lt;ctime&gt; |
+| [CLS-05](3_BUILDING_BLOCKS/08_classes.cpp#L288) | `Pojazd`, `Samochod` | inheritance: base class with protected fields, derived class calls the BASE constructor, virtual method | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-06](3_BUILDING_BLOCKS/08_classes.cpp#L341) | `Figura`, `Kolo`, `Prostokat` | abstract base class (pure virtual = 0) + 2 derived classes + polymorphism through an array of Figura* | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-07](3_BUILDING_BLOCKS/08_classes.cpp#L420) | `Punkt` | operators for your class: + (member), == (member), &lt;&lt; (friend, for cout) | &lt;iostream&gt; |
+| [CLS-08](3_BUILDING_BLOCKS/08_classes.cpp#L468) | `Uczen`, `wyswietlUczniow`, `najlepszyUczen` | struct + array of structs: display all, find the best by a field | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-09](3_BUILDING_BLOCKS/08_classes.cpp#L519) | `Pracownik`, `Kierownik` | derived class EXTENDS a virtual method: calls the base version (Pracownik::wyswietl) + adds its own | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-10](3_BUILDING_BLOCKS/08_classes.cpp#L583) | `Zwierze`, `Ssak`, `Pies` | multilevel inheritance A -&gt; B -&gt; C: each constructor calls its parent, each level adds a field | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-11](3_BUILDING_BLOCKS/08_classes.cpp#L656) | `Konto`, `KontoZwykle`, `KontoOszczednosciowe`, `podsumujKonto` | abstract class that USES its pure virtual method in a normal method + function taking Konto* | &lt;iostream&gt; &lt;string&gt; |
+| [CLS-12](3_BUILDING_BLOCKS/08_classes.cpp#L761) | `Baza`, `Pochodna` | WITH vs WITHOUT virtual: what a base-class pointer calls (the difference in one example) | &lt;iostream&gt; |
 
 ### Files - [09_files.cpp](3_BUILDING_BLOCKS/09_files.cpp)
 
